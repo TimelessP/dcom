@@ -1,0 +1,28 @@
+[project]
+name = "dcom"
+version = "0.1.1"
+description = "Desert Commander: a stylish dual-pane terminal commander for Linux, macOS, and Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "textual>=2.1.2,<2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.5",
+]
+
+[project.scripts]
+dcom = "dcom.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.uv]
+package = true
